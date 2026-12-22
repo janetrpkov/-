@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed of Life | 100% Clean Label. Чиста енергија од природата.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#1B4332',
+                        forestDark: '#122E22',
+                        sage: '#52796F',
+                        sageLight: '#84A98C',
+                        cream: '#F9F7F2',
+                        oat: '#EFEBE1',
+                        terracotta: '#D97736',
+                        terracottaHover: '#C06327',
+                        charcoal: '#1F2421',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F2;
+            color: #1F2421;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Smooth View Transitions */
+        .page-view {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scanner Laser Animation */
+        @keyframes scanLaser {
+            0% { top: 10%; opacity: 0.4; }
+            50% { top: 88%; opacity: 1; }
+            100% { top: 10%; opacity: 0.4; }
+        }
+
+        .laser-line {
+            animation: scanLaser 2s ease-in-out infinite;
+            box-shadow: 0 0 12px 3px rgba(82, 183, 136, 0.8);
+        }
+
+        .laser-paused {
+            animation-play-state: paused;
+            opacity: 0.25;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CAD2C5;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52796F;
+        }
+
+        /* Glassmorphism Nav */
+        .nav-glass {
+            background: rgba(249, 247, 242, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Toast notification */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            pointer-events: none;
+        }
+        .toast-enter {
+            animation: toastUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes toastUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-forest selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 nav-glass border-b border-forest/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22V12"/>
+                            <path d="M12 12C12 7 7 3 2 3c0 5 4 9 10 9Z" fill="rgba(255,255,255,0.2)"/>
+                            <path d="M12 12c0-5 5-9 10-9 0 5-4 9-10 9Z" fill="rgba(255,255,255,0.2)"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-forest block leading-none">Seed of Life</span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-sage block mt-1">100% Clean Label</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 bg-oat/70 p-1.5 rounded-full border border-forest/5">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-5 py-2 rounded-full text-sm font-semibold transition-all text-forest bg-white shadow-sm">
+                        Почетна
+                    </button>
+                    <button onclick="navigateTo('shop')" data-nav="shop" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all text-charcoal/70 hover:text-forest">
+                        Продавница
+                    </button>
+                    <button onclick="navigateTo('community')" data-nav="community" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all text-charcoal/70 hover:text-forest">
+                        Community Hub
+                    </button>
+                    <button onclick="navigateTo('points')" data-nav="points" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all text-charcoal/70 hover:text-forest flex items-center gap-1.5">
+                        <span>Мои поени</span>
+                        <span id="nav-points-badge" class="bg-terracotta/15 text-terracotta text-[11px] font-bold px-2 py-0.5 rounded-full">120</span>
+                    </button>
+                </nav>
+
+                <!-- Actions: Cart & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-forest hover:bg-forestDark text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm hover:shadow transition-all active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Кошничка</span>
+                        <span id="cart-count-badge" class="bg-terracotta text-white text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-oat text-forest hover:bg-sage/20 transition-colors" aria-label="Мени">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-forest/10 bg-cream px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-mobile-nav="home" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-forest bg-white shadow-sm">
+                Почетна
+            </button>
+            <button onclick="navigateTo('shop'); toggleMobileMenu();" data-mobile-nav="shop" class="w-full text-left px-4 py-3 rounded-xl font-medium text-charcoal/80 hover:bg-oat">
+                Продавница
+            </button>
+            <button onclick="navigateTo('community'); toggleMobileMenu();" data-mobile-nav="community" class="w-full text-left px-4 py-3 rounded-xl font-medium text-charcoal/80 hover:bg-oat">
+                Community Hub
+            </button>
+            <button onclick="navigateTo('points'); toggleMobileMenu();" data-mobile-nav="points" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-medium text-charcoal/80 hover:bg-oat">
+                <span>Мои поени</span>
+                <span id="mobile-points-badge" class="bg-terracotta/15 text-terracotta text-xs font-bold px-2.5 py-1 rounded-full">120 поени</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== VIEW 1: ПОЧЕТНА И КОИ СМЕ НИЕ ==================== -->
+        <section id="view-home" class="page-view">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-forest text-white">
+                <!-- Organic background shapes -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg class="w-full h-full" viewBox="0 0 1200 600" fill="none">
+                        <circle cx="1050" cy="120" r="260" fill="#84A98C"/>
+                        <circle cx="120" cy="520" r="220" fill="#D97736"/>
+                    </svg>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cream">
+                                <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                                Македонски бренд за здрава и одржлива храна
+                            </div>
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
+                                100% Clean Label.<br>
+                                <span class="text-sageLight">Чиста енергија</span> од природата.
+                            </h1>
+                            <p class="text-cream/85 text-base sm:text-lg max-w-xl leading-relaxed">
+                                Органски протеински барови, интегрални чипсови и сурови десерти — спакувани во хоризонтална 100% компостирачка хартиена амбалажа. Без скриени шеќери, без компромиси.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button onclick="navigateTo('shop')" class="bg-terracotta hover:bg-terracottaHover text-white font-semibold px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                                    <span>Истражи ги производите</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                    </svg>
+                                </button>
+                                <button onclick="navigateTo('points')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-7 py-4 rounded-2xl backdrop-blur-sm transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                                    <svg class="w-5 h-5 text-sageLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h3a1 1 0 010 2H5v2a1 1 0 01-2 0V4zm18 0a1 1 0 00-1-1h-3a1 1 0 100 2h2v2a1 1 0 102 0V4zM3 20a1 1 0 001 1h3a1 1 0 100-2H5v-2a1 1 0 10-2 0v3zm18 0a1 1 0 01-1 1h-3a1 1 0 110-2h2v-2a1 1 0 112 0v3zM7 12h10"/>
+                                    </svg>
+                                    <span>Скенирај баркод</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Creative Hero Product Visual Composition -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-sm">
+                                <div class="bg-cream text-charcoal rounded-3xl p-6 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500 border border-white/20">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="bg-forest/10 text-forest text-xs font-bold px-3 py-1 rounded-full">ХИТ ПРОИЗВОД</span>
+                                        <span class="bg-terracotta/15 text-terracotta text-xs font-bold px-3 py-1 rounded-full">25% Протеин</span>
+                                    </div>
+                                    <!-- Eco Paper Bar Mockup -->
+                                    <div class="h-44 rounded-2xl bg-gradient-to-br from-[#2D6A4F] to-[#1B4332] p-5 flex flex-col justify-between text-white shadow-inner relative overflow-hidden">
+                                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
+                                        <div class="flex justify-between items-start z-10">
+                                            <span class="font-display font-bold text-lg tracking-wide">Seed of Life</span>
+                                            <span class="text-[10px] border border-white/40 px-2 py-0.5 rounded-full uppercase">Compostable</span>
+                                        </div>
+                                        <div class="z-10">
+                                            <p class="text-xs text-white/80 uppercase tracking-widest">Органски протеински бар</p>
+                                            <h3 class="font-display font-extrabold text-2xl">МАЧА & БАДЕМ</h3>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-charcoal/60">100% Компостирачка хартија</p>
+                                            <p class="font-display font-bold text-lg text-forest">180 ден.</p>
+                                        </div>
+                                        <button onclick="addToCart('p1')" class="bg-forest hover:bg-forestDark text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all active:scale-95">
+                                            + Во кошничка
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Floating Eco Badge -->
+                                <div class="absolute -bottom-5 -left-4 sm:-left-8 bg-white text-charcoal rounded-2xl px-4 py-3 shadow-xl border border-oat flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-sage/15 text-forest flex items-center justify-center text-xl">🌱</div>
+                                    <div>
+                                        <p class="text-xs font-bold text-forest leading-tight">0% Пластика</p>
+                                        <p class="text-[11px] text-charcoal/60">Целосно разградливо</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Values Strip -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-oat flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0 text-2xl">🍃</div>
+                        <div>
+                            <h3 class="font-display font-bold text-forest text-sm">100% Clean Label</h3>
+                            <p class="text-xs text-charcoal/70 mt-1">Само чисти, препознатливи природни состојки без адитиви.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-oat flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-sage/15 text-forest flex items-center justify-center shrink-0 text-2xl">📦</div>
+                        <div>
+                            <h3 class="font-display font-bold text-forest text-sm">Компостирачка амбалажа</h3>
+                            <p class="text-xs text-charcoal/70 mt-1">Хартиени пакувања што се враќаат назад во природата.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-oat flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 text-2xl">💪</div>
+                        <div>
+                            <h3 class="font-display font-bold text-forest text-sm">Висок процент на протеин</h3>
+                            <p class="text-xs text-charcoal/70 mt-1">До 25% растителен протеин за одржлива енергија.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-oat flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-oat text-forest flex items-center justify-center shrink-0 text-2xl">✨</div>
+                        <div>
+                            <h3 class="font-display font-bold text-forest text-sm">Без рафиниран шеќер</h3>
+                            <p class="text-xs text-charcoal/70 mt-1">Природна сладост исклучиво од органски урми и овошје.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кои сме ние & Невенка Димитрова Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Brand Story -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-oat flex flex-col justify-between">
+                        <div>
+                            <span class="text-terracotta font-bold text-xs tracking-widest uppercase">Кои сме ние</span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 leading-tight">
+                                Приказна родена од љубов кон чистата храна и природата
+                            </h2>
+                            <div class="space-y-4 mt-6 text-charcoal/80 leading-relaxed text-sm sm:text-base">
+                                <p>
+                                    <strong>Seed of Life (Сид оф Лајф)</strong> е основан во Северна Македонија со една јасна и искрена мисија: да ги замени вештачките, индустриски грицки со вкусни, хранливи и целосно природни производи што му даваат вистинска сила на телото.
+                                </p>
+                                <p>
+                                    Нашиот тим секојдневно создава органски протеински барови, крцкави интегрални чипсови и сурови барови — и сето тоа го пакува во иновативна, <strong>хоризонтална компостирачка хартиена амбалажа</strong>. Веруваме дека здравата навика не смее да остава пластичен отпечаток.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-oat">
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-forest">100%</p>
+                                <p class="text-xs text-charcoal/60 mt-1">Чисти состојки</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-terracotta">8+</p>
+                                <p class="text-xs text-charcoal/60 mt-1">Уникатни вкусови</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-forest">25%</p>
+                                <p class="text-xs text-charcoal/60 mt-1">Протеин во баровите</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Founder Spotlight: Невенка Димитрова -->
+                    <div class="lg:col-span-5 bg-forest text-white rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-sage/20 pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-sageLight text-forest font-display font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
+                                    НД
+                                </div>
+                                <div>
+                                    <span class="text-xs uppercase tracking-widest text-sageLight font-semibold">За основачката</span>
+                                    <h3 class="font-display font-bold text-2xl leading-tight">Невенка Димитрова</h3>
+                                </div>
+                            </div>
+                            <blockquote class="italic text-cream/90 text-sm sm:text-base border-l-2 border-terracotta pl-4 mb-5">
+                                „Здравата исхрана не е луксуз, туку секојдневен избор. Сакав да создадам бренд на кој секој може да му верува без да мора да ги чита ситните букви на декларацијата.“
+                            </blockquote>
+                            <p class="text-cream/80 text-sm leading-relaxed">
+                                Невенка Димитрова е визионерка и поборник за одржлив животен стил. Поттикната од потребата за достапна и функционална нутриција без компромиси, таа го основа Seed of Life со фокус на локална заедница, еко-иновации и активен живот низ цела Македонија.
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-white/15 relative z-10 flex items-center justify-between">
+                            <span class="text-xs text-cream/70">Основач & Креативен директор</span>
+                            <button onclick="navigateTo('community')" class="text-xs font-bold text-sageLight hover:text-white transition-colors">
+                                Види ја заедницата →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products Preview -->
+            <div class="bg-oat/60 py-16 border-t border-oat">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="text-terracotta font-bold text-xs tracking-widest uppercase">Најбарани</span>
+                            <h2 class="font-display font-extrabold text-3xl text-forest mt-1">Омилени вкусови на заедницата</h2>
+                        </div>
+                        <button onclick="navigateTo('shop')" class="text-sm font-bold text-forest hover:text-terracotta transition-colors inline-flex items-center gap-1">
+                            Види ја целата продавница <span>→</span>
+                        </button>
+                    </div>
+                    <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ПРОДАВНИЦА (SHOP) ==================== -->
+        <section id="view-shop" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-terracotta font-bold text-xs tracking-widest uppercase">Онлајн продавница</span>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-1">Чисти производи за секој ден</h1>
+                        <p class="text-charcoal/70 text-sm sm:text-base mt-2 max-w-xl">
+                            Бесплатна достава низ цела Македонија за сите нарачки над <strong>1.000 ден.</strong> Секој производ носи поени во твојата лојалти сметка!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button onclick="filterProducts('Сите')" data-cat="Сите" class="cat-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-forest text-white shadow-sm transition-all">
+                        Сите производи
+                    </button>
+                    <button onclick="filterProducts('Протеински барови')" data-cat="Протеински барови" class="cat-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal/75 hover:bg-oat border border-oat transition-all">
+                        Протеински барови
+                    </button>
+                    <button onclick="filterProducts('Интегрални чипсови')" data-cat="Интегрални чипсови" class="cat-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal/75 hover:bg-oat border border-oat transition-all">
+                        Интегрални чипсови
+                    </button>
+                    <button onclick="filterProducts('Сурови барови')" data-cat="Сурови барови" class="cat-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal/75 hover:bg-oat border border-oat transition-all">
+                        Сурови барови
+                    </button>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: COMMUNITY HUB ==================== -->
+        <section id="view-community" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <!-- Header Banner -->
+                <div class="bg-forest text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-sage/30 to-transparent pointer-events-none"></div>
+                    <div class="max-w-2xl relative z-10">
+                        <span class="bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Community Hub</span>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-4 leading-tight">
+                            Заедница што се движи и расте заедно
+                        </h1>
+                        <p class="text-cream/80 mt-4 text-sm sm:text-base leading-relaxed">
+                            Веруваме дека енергијата се множи кога се споделува. Придружи ни се на спортски настани, еко-акции и дегустации низ цела Македонија.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events Title -->
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-display font-bold text-2xl text-forest">Претстојни настани (Upcoming Events)</h2>
+                    <span class="text-xs font-semibold text-sage bg-sage/10 px-3 py-1 rounded-full">Сезона 2026</span>
+                </div>
+
+                <!-- Events Grid -->
+                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Interactive Community Challenge Card -->
+                <div class="bg-gradient-to-r from-oat to-white rounded-3xl p-8 border border-sage/20 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="w-16 h-16 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-3xl shrink-0">🔥</div>
+                        <div>
+                            <span class="text-xs font-bold text-terracotta uppercase tracking-wider">Активен предизвик</span>
+                            <h3 class="font-display font-extrabold text-2xl text-forest mt-1">30 дена без вештачки грицки</h3>
+                            <p class="text-sm text-charcoal/75 mt-1 max-w-xl">
+                                Замени ги индустриските грицки со Clean Label опции 30 дена по ред и освој +150 бонус поени и дигитална значка „Seed Шампион“.
+                            </p>
+                        </div>
+                    </div>
+                    <button id="challenge-btn" onclick="joinChallenge()" class="shrink-0 bg-forest hover:bg-forestDark text-white font-semibold px-6 py-3.5 rounded-2xl shadow transition-all active:scale-95">
+                        Прифати го предизвикот
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: МОИ ПОЕНИ & BARCODE SCANNER ==================== -->
+        <section id="view-points" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="mb-8">
+                    <span class="text-terracotta font-bold text-xs tracking-widest uppercase">Лојалти програма</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-1">Мои поени и Еко-скенер</h1>
+                    <p class="text-charcoal/70 text-sm sm:text-base mt-2">
+                        Скенирај го баркодот од секој купен Seed of Life производ, собирај поени и отклучи попусти, подароци и VIP влезници.
+                    </p>
+                </div>
+
+                <!-- Dashboard Stats Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+                    <!-- Main Points Card -->
+                    <div class="lg:col-span-8 bg-forest text-white rounded-3xl p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/5 rounded-full"></div>
+                        <div class="flex flex-wrap items-start justify-between gap-4 relative z-10">
+                            <div>
+                                <p class="text-sageLight text-xs font-bold uppercase tracking-widest">Моментално салдо</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="points-balance-display" class="font-display font-extrabold text-5xl sm:text-6xl">120</span>
+                                    <span class="text-cream/80 font-semibold text-lg">поени</span>
+                                </div>
+                            </div>
+                            <span id="user-tier-badge" class="bg-white/15 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full text-xs font-bold text-cream">
+                                🌿 Clean Label Истражувач
+                            </span>
+                        </div>
+
+                        <!-- Tier Progress Bar -->
+                        <div class="mt-8 relative z-10">
+                            <div class="flex justify-between text-xs font-medium text-cream/80 mb-2">
+                                <span>Напредок кон „Seed Шампион“</span>
+                                <span id="tier-progress-text">120 / 300 поени</span>
+                            </div>
+                            <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                                <div id="tier-progress-bar" class="h-full bg-gradient-to-r from-sageLight to-terracotta rounded-full transition-all duration-700" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Impact Stats -->
+                    <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="bg-white rounded-2xl p-6 border border-oat shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sage/15 text-forest flex items-center justify-center text-2xl shrink-0">📲</div>
+                            <div>
+                                <p id="scanned-count-display" class="font-display font-extrabold text-2xl text-forest">4</p>
+                                <p class="text-xs text-charcoal/60">Скенирани производи</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-oat shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-2xl shrink-0">🌍</div>
+                            <div>
+                                <p id="co2-saved-display" class="font-display font-extrabold text-2xl text-forest">180г</p>
+                                <p class="text-xs text-charcoal/60">Заштедена пластика</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Barcode Scanner + History -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+                    <!-- Scanner Simulator -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-oat shadow-sm">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-forest">Скенер за баркод</h2>
+                                <p class="text-xs text-charcoal/60 mt-0.5">Симулирај скенирање на производ или избери код рачно</p>
+                            </div>
+                            <span class="bg-forest/10 text-forest text-[11px] font-bold px-3 py-1 rounded-full">Симулатор</span>
+                        </div>
+
+                        <!-- Viewfinder Box -->
+                        <div class="relative bg-[#111915] rounded-2xl h-56 sm:h-64 flex flex-col items-center justify-center overflow-hidden border-2 border-forest/20 mb-5">
+                            <!-- Corner Markers -->
+                            <div class="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-sageLight rounded-tl-lg"></div>
+                            <div class="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-sageLight rounded-tr-lg"></div>
+                            <div class="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-sageLight rounded-bl-lg"></div>
+                            <div class="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-sageLight rounded-br-lg"></div>
+
+                            <!-- Animated Laser Line -->
+                            <div id="scanner-laser" class="laser-line laser-paused absolute left-6 right-6 h-0.5 bg-[#52B788]"></div>
+
+                            <!-- Fake Barcode SVG inside camera -->
+                            <div class="text-center z-10 px-4">
+                                <div class="bg-white/95 px-6 py-3 rounded-xl inline-flex flex-col items-center shadow-lg">
+                                    <div class="flex items-stretch h-12 gap-1">
+                                        <span class="w-1 bg-charcoal"></span><span class="w-0.5 bg-charcoal"></span><span class="w-2 bg-charcoal"></span>
+                                        <span class="w-0.5 bg-charcoal"></span><span class="w-1.5 bg-charcoal"></span><span class="w-1 bg-charcoal"></span>
+                                        <span class="w-2 bg-charcoal"></span><span class="w-0.5 bg-charcoal"></span><span class="w-1 bg-charcoal"></span>
+                                        <span class="w-1.5 bg-charcoal"></span><span class="w-0.5 bg-charcoal"></span><span class="w-2 bg-charcoal"></span>
+                                    </div>
+                                    <span id="scanner-code-preview" class="text-[11px] font-mono font-bold tracking-widest text-charcoal mt-1.5">5310001-МАЧА</span>
+                                </div>
+                                <p id="scanner-status-text" class="text-xs text-sageLight mt-3 font-medium">Подготвено за скенирање...</p>
+                            </div>
+                        </div>
+
+                        <!-- Scanner Controls -->
+                        <div class="space-y-3">
+                            <button id="btn-auto-scan" onclick="triggerBarcodeScan(true)" class="w-full bg-terracotta hover:bg-terracottaHover text-white font-semibold py-3.5 rounded-2xl shadow hover:shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9V5a2 2 0 012-2h4m10 0h4a2 2 0 012 2v4m0 10v4a2 2 0 01-2 2h-4M3 15v4a2 2 0 002 2h4m3-7h.01M12 12h.01M8 12h8"/>
+                                </svg>
+                                <span>Активирај симулатор на скенер</span>
+                            </button>
+
+                            <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                                <select id="manual-barcode-select" onchange="updateBarcodePreview()" class="flex-grow bg-oat/70 border border-oat rounded-xl px-4 py-3 text-sm font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-forest/30">
+                                    <option value="5310001-МАЧА">5310001-МАЧА — Протеински бар Мача (+30 поени)</option>
+                                    <option value="5310002-АРОНИЈА">5310002-АРОНИЈА — Протеински бар Аронија (+30 поени)</option>
+                                    <option value="5310003-КОКОС">5310003-КОКОС — Протеински бар Кокос (+30 поени)</option>
+                                    <option value="5310004-ЧОКО">5310004-ЧОКО — Протеински бар Чоко-портокал (+30 поени)</option>
+                                    <option value="5310005-КАЈУН">5310005-КАЈУН — Интегрален чипс Кајун (+25 поени)</option>
+                                    <option value="5310006-СПИРУЛИНА">5310006-СПИРУЛИНА — Интегрален чипс Спирулина (+25 поени)</option>
+                                </select>
+                                <button onclick="triggerBarcodeScan(false)" class="bg-forest hover:bg-forestDark text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all whitespace-nowrap active:scale-95">
+                                    Внеси код
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan History -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-oat shadow-sm flex flex-col">
+                        <h2 class="font-display font-bold text-xl text-forest mb-1">Историја на скенирања</h2>
+                        <p class="text-xs text-charcoal/60 mb-5">Твоите последни додадени производи</p>
+                        <div id="scan-history-list" class="space-y-3 overflow-y-auto max-h-[340px] pr-1 flex-grow">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rewards / Benefits -->
+                <div>
+                    <h2 class="font-display font-bold text-2xl text-forest mb-2">Бенефиции и Награди</h2>
+                    <p class="text-sm text-charcoal/70 mb-6">Искористи ги твоите собрани поени за ексклузивни ваучери и подароци.</p>
+                    <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forestDark text-cream mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-sageLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22V12"/><path d="M12 12C12 7 7 3 2 3c0 5 4 9 10 9Z"/><path d="M12 12c0-5 5-9 10-9 0 5-4 9-10 9Z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl">Seed of Life</span>
+                    </div>
+                    <p class="text-cream/70 text-sm max-w-sm leading-relaxed">
+                        100% Clean Label. Чиста енергија од природата. Создадено со љубов во Македонија, во компостирачка хартиена амбалажа.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-sageLight mb-4">Навигација</h4>
+                    <ul class="space-y-2 text-sm text-cream/75">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Почетна и Кои сме ние</button></li>
+                        <li><button onclick="navigateTo('shop')" class="hover:text-white transition-colors">Продавница</button></li>
+                        <li><button onclick="navigateTo('community')" class="hover:text-white transition-colors">Community Hub</button></li>
+                        <li><button onclick="navigateTo('points')" class="hover:text-white transition-colors">Мои поени</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-sageLight mb-4">Контакт</h4>
+                    <p class="text-sm text-cream/75">Скопје, Северна Македонија</p>
+                    <p class="text-sm text-cream/75 mt-1">hello@seedoflife.mk</p>
+                    <div class="flex gap-3 mt-4">
+                        <span class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center cursor-pointer transition-colors text-xs font-bold">IG</span>
+                        <span class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center cursor-pointer transition-colors text-xs font-bold">FB</span>
+                        <span class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center cursor-pointer transition-colors text-xs font-bold">TT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-cream/50 gap-2">
+                <p>© 2026 Seed of Life (Сид оф Лајф). Сите права се задржани.</p>
+                <p>Интерактивен концепт на веб-интерфејс</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== VIRTUAL CART SLIDE-OVER DRAWER ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-white border-b border-oat flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h2 class="font-display font-bold text-xl text-forest">Твојата кошничка</h2>
+                <span id="drawer-item-count" class="bg-forest/10 text-forest text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-oat text-charcoal/70 transition-colors" aria-label="Затвори">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress -->
+        <div class="px-6 py-4 bg-oat/50 border-b border-oat">
+            <p id="free-delivery-text" class="text-xs font-medium text-forest mb-2">
+                Додај уште <strong>1.000 ден.</strong> за бесплатна достава!
+            </p>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div id="free-delivery-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 bg-white border-t border-oat space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-charcoal/70">
+                    <span>Вкупно производи</span>
+                    <span id="cart-subtotal">0 ден.</span>
+                </div>
+                <div class="flex justify-between text-charcoal/70">
+                    <span>Достава</span>
+                    <span id="cart-delivery">120 ден.</span>
+                </div>
+                <div class="flex justify-between font-display font-bold text-lg text-forest pt-2 border-t border-oat">
+                    <span>За наплата</span>
+                    <span id="cart-total">0 ден.</span>
+                </div>
+            </div>
+            <button id="checkout-btn" onclick="completeOrder()" class="w-full bg-terracotta hover:bg-terracottaHover disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-2xl shadow transition-all active:scale-[0.98]" disabled>
+                Заврши нарачка
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL: ORDER CONFIRMATION / VOUCHER ==================== -->
+    <div id="custom-modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl text-center animate-[fadeIn_0.25s_ease]">
+            <div id="modal-icon" class="w-16 h-16 mx-auto rounded-2xl bg-sage/15 text-forest flex items-center justify-center text-3xl mb-4">✅</div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-forest">Успешно!</h3>
+            <p id="modal-body" class="text-sm text-charcoal/75 mt-2 leading-relaxed"></p>
+            <div id="modal-extra" class="mt-4"></div>
+            <button onclick="closeModal()" class="mt-6 w-full bg-forest hover:bg-forestDark text-white font-semibold py-3.5 rounded-2xl transition-all">
+                Во ред
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="flex flex-col items-center gap-2"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- STATE DATA ---
+        const products = [
+            {
+                id: 'p1', name: 'Протеински бар – Мача', category: 'Протеински барови',
+                price: 180, protein: '25% протеин', weight: '60г',
+                notes: 'Органска мача, печен бадем и урми',
+                gradient: 'from-[#2D6A4F] to-[#1B4332]', accent: '#D8F3DC',
+                points: 30, featured: true
+            },
+            {
+                id: 'p2', name: 'Протеински бар – Аронија', category: 'Протеински барови',
+                price: 180, protein: '25% протеин', weight: '60г',
+                notes: 'Дива аронија, какао путер и сончоглед',
+                gradient: 'from-[#6D2E46] to-[#3B1928]', accent: '#F2DCE4',
+                points: 30, featured: true
+            },
+            {
+                id: 'p3', name: 'Протеински бар – Кокос', category: 'Протеински барови',
+                price: 170, protein: '24% протеин', weight: '60г',
+                notes: 'Тропски кокос, индиски орев и ванила',
+                gradient: 'from-[#52796F] to-[#354F52]', accent: '#E4ECE9',
+                points: 30, featured: false
+            },
+            {
+                id: 'p4', name: 'Протеински бар – Чоко-портокал', category: 'Протеински барови',
+                price: 180, protein: '25% протеин', weight: '60г',
+                notes: 'Темно какао, кора од портокал и лешник',
+                gradient: 'from-[#C05621] to-[#6B3014]', accent: '#FDE8DC',
+                points: 30, featured: true
+            },
+            {
+                id: 'p5', name: 'Интегрален чипс – Кајун', category: 'Интегрални чипсови',
+                price: 130, protein: 'Високо влакна', weight: '80г',
+                notes: 'Печен интегрален чипс со пикантни зачини',
+                gradient: 'from-[#B85028] to-[#7C3216]', accent: '#FCE6DB',
+                points: 25, featured: true
+            },
+            {
+                id: 'p6', name: 'Интегрален чипс – Спирулина', category: 'Интегрални чипсови',
+                price: 140, protein: 'Минерали+', weight: '80г',
+                notes: 'Крцкав чипс со органска спирулина и морска сол',
+                gradient: 'from-[#1F5C59] to-[#113533]', accent: '#D4EFED',
+                points: 25, featured: false
+            },
+            {
+                id: 'p7', name: 'Суров бар – Урма и бадем', category: 'Сурови барови',
+                price: 120, protein: 'Clean Label', weight: '50г',
+                notes: 'Само 3 состојки: урми, бадем и морска сол',
+                gradient: 'from-[#8C5E3C] to-[#563822]', accent: '#F4E8DE',
+                points: 20, featured: false
+            },
+            {
+                id: 'p8', name: 'Суров бар – Какао и лешник', category: 'Сурови барови',
+                price: 120, protein: 'Clean Label', weight: '50г',
+                notes: 'Сурово какао, печен лешник и меки урми',
+                gradient: 'from-[#4A3728] to-[#2B1F16]', accent: '#EAE1DA',
+                points: 20, featured: false
+            }
+        ];
+
+        const events = [
+            {
+                id: 'e1', title: 'Игрите во Велес', date: '24 МАЈ', location: 'Езеро Младост, Велес',
+                category: 'Спорт', attendees: 142, rsvp: false,
+                desc: 'Функционални натпревари, дегустација на протеински барови и бесплатни стартер пакети за натпреварувачите.'
+            },
+            {
+                id: 'e2', title: 'Скопски Маратон', date: '04 ОКТ', location: 'Плоштад Македонија, Скопје',
+                category: 'Спорт', attendees: 380, rsvp: false,
+                desc: 'Seed of Life енергетска зона на патеката и пост-трка опоравување со нашите Мача и Аронија барови.'
+            },
+            {
+                id: 'e3', title: 'Водно Sunrise Trail & Clean-Up', date: '14 ЈУНИ', location: 'Средно Водно, Скопје',
+                category: 'Еко', attendees: 68, rsvp: false,
+                desc: 'Утринска прошетка, дружба и чистење на патеките со органски интегрални чипсови за сите учесници.'
+            },
+            {
+                id: 'e4', title: 'Дегустација: 100% Clean Label', date: '28 ЈУНИ', location: 'Дебар Маало, Скопје',
+                category: 'Дегустација', attendees: 54, rsvp: false,
+                desc: 'Интерактивна работилница за компостирање на нашата амбалажа и премиерна проба на новите вкусови.'
+            }
+        ];
+
+        const rewards = [
+            { id: 'r1', title: '15% попуст на следна нарачка', cost: 100, icon: '🏷️', code: 'SEED-15-2026' },
+            { id: 'r2', title: 'Бесплатен протеински бар по избор', cost: 150, icon: '🍫', code: 'SEED-BAR-FREE' },
+            { id: 'r3', title: 'Еко платнена торба "Clean Label"', cost: 250, icon: '🛍️', code: 'SEED-ECO-BAG' },
+            { id: 'r4', title: 'VIP покана + пакет за Скопски Маратон', cost: 400, icon: '🏅', code: 'SEED-VIP-RUN' }
+        ];
+
+        const barcodeMap = {
+            '5310001-МАЧА': { name: 'Протеински бар – Мача', points: 30 },
+            '5310002-АРОНИЈА': { name: 'Протеински бар – Аронија', points: 30 },
+            '5310003-КОКОС': { name: 'Протеински бар – Кокос', points: 30 },
+            '5310004-ЧОКО': { name: 'Протеински бар – Чоко-портокал', points: 30 },
+            '5310005-КАЈУН': { name: 'Интегрален чипс – Кајун', points: 25 },
+            '5310006-СПИРУЛИНА': { name: 'Интегрален чипс – Спирулина', points: 25 }
+        };
+
+        let cart = [];
+        let activeCategory = 'Сите';
+        let userPoints = 120;
+        let scannedCount = 4;
+        let challengeJoined = false;
+        let scanHistory = [
+            { name: 'Протеински бар – Мача', code: '5310001-МАЧА', points: 30, date: 'Денес, 11:20' },
+            { name: 'Интегрален чипс – Кајун', code: '5310005-КАЈУН', points: 25, date: 'Вчера, 17:45' },
+            { name: 'Протеински бар – Аронија', code: '5310002-АРОНИЈА', points: 30, date: '15 Дек' }
+        ];
+
+        // --- NAVIGATION ---
+        function navigateTo(viewName) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update Desktop Nav active styling
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === viewName) {
+                    btn.className = 'nav-link px-5 py-2 rounded-full text-sm font-semibold transition-all text-forest bg-white shadow-sm flex items-center gap-1.5';
+                } else {
+                    btn.className = 'nav-link px-5 py-2 rounded-full text-sm font-medium transition-all text-charcoal/70 hover:text-forest flex items-center gap-1.5';
+                }
+            });
+
+            // Update Mobile Nav active styling
+            document.querySelectorAll('[data-mobile-nav]').forEach(btn => {
+                if (btn.dataset.mobileNav === viewName) {
+                    btn.classList.add('bg-white', 'shadow-sm', 'font-semibold', 'text-forest');
+                    btn.classList.remove('text-charcoal/80');
+                } else {
+                    btn.classList.remove('bg-white', 'shadow-sm', 'font-semibold', 'text-forest');
+                    btn.classList.add('text-charcoal/80');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // --- RENDER PRODUCTS ---
+        function createProductCardHTML(p) {
+            return `
+                <article class="bg-white rounded-3xl p-4 border border-oat shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+                    <!-- Styled Eco Packaging Graphic -->
+                    <div class="relative h-44 rounded-2xl bg-gradient-to-br ${p.gradient} p-4 flex flex-col justify-between text-white overflow-hidden mb-4">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+                        <div class="flex justify-between items-start z-10">
+                            <span class="bg-white/20 backdrop-blur-sm text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">100% Clean</span>
+                            <span class="text-[11px] font-semibold bg-black/20 px-2 py-0.5 rounded-full">${p.weight}</span>
+                        </div>
+                        <div class="z-10">
+                            <span class="text-[10px] uppercase tracking-widest opacity-80 block">Seed of Life</span>
+                            <h3 class="font-display font-bold text-lg leading-tight">${p.name.split('–')[1] || p.name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full" style="background:${p.accent}; color:#1B4332;">${p.protein}</span>
+                        <span class="text-[10px] text-sage font-medium">🌱 Компостирачко</span>
+                    </div>
+
+                    <h4 class="font-display font-bold text-forest text-base leading-snug">${p.name}</h4>
+                    <p class="text-xs text-charcoal/65 mt-1 mb-4 flex-grow">${p.notes}</p>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-oat">
+                        <div>
+                            <span class="font-display font-extrabold text-lg text-forest">${p.price} ден.</span>
+                            <span class="block text-[10px] text-terracotta font-semibold">+${p.points} поени</span>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="bg-forest hover:bg-terracotta text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-sm">
+                            Додај во кошничка
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderFeatured() {
+            const container = document.getElementById('home-featured-grid');
+            const featured = products.filter(p => p.featured);
+            container.innerHTML = featured.map(createProductCardHTML).join('');
+        }
+
+        function filterProducts(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-forest text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'cat-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal/75 hover:bg-oat border border-oat transition-all';
+                }
+            });
+            renderShop();
+        }
+
+        function renderShop() {
+            const container = document.getElementById('shop-products-grid');
+            const list = activeCategory === 'Сите' ? products : products.filter(p => p.category === activeCategory);
+            container.innerHTML = list.map(createProductCardHTML).join('');
+        }
+
+        // --- VIRTUAL CART ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`✅ Додадено: ${product.name}`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const delivery = subtotal === 0 ? 0 : (subtotal >= 1000 ? 0 : 120);
+            const total = subtotal + delivery;
+
+            document.getElementById('cart-count-badge').textContent = totalItems;
+            document.getElementById('drawer-item-count').textContent = totalItems;
+            document.getElementById('cart-subtotal').textContent = `${subtotal} ден.`;
+            document.getElementById('cart-delivery').textContent = delivery === 0 && subtotal > 0 ? 'БЕСПЛАТНА' : `${delivery} ден.`;
+            document.getElementById('cart-total').textContent = `${total} ден.`;
+
+            // Progress bar for free delivery (1000 ден.)
+            const progress = Math.min(100, (subtotal / 1000) * 100);
+            document.getElementById('free-delivery-bar').style.width = `${progress}%`;
+            const freeText = document.getElementById('free-delivery-text');
+            if (subtotal >= 1000) {
+                freeText.innerHTML = `🎉 Одлична вест! Добиваш <strong>бесплатна достава</strong>!`;
+            } else {
+                freeText.innerHTML = `Додај уште <strong>${1000 - subtotal} ден.</strong> за бесплатна достава!`;
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-oat flex items-center justify-center text-3xl mb-3">🧺</div>
+                        <p class="font-display font-bold text-forest">Кошничката е празна</p>
+                        <p class="text-xs text-charcoal/60 mt-1 max-w-[200px]">Додај чисти и вкусни производи од нашата продавница.</p>
+                        <button onclick="toggleCart(false); navigateTo('shop');" class="mt-4 text-xs font-bold text-terracotta hover:underline">
+                            Кон продавницата →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white rounded-2xl p-3.5 border border-oat flex items-center gap-3.5">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${item.gradient} shrink-0 flex items-center justify-center text-white text-[10px] font-bold">
+                        SOL
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <h4 class="font-bold text-sm text-forest truncate">${item.name}</h4>
+                        <p class="text-xs text-charcoal/60">${item.price} ден. / ком</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-oat hover:bg-sage/20 font-bold text-sm flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-oat hover:bg-sage/20 font-bold text-sm flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right flex flex-col items-end justify-between h-full">
+                        <button onclick="removeFromCart('${item.id}')" class="text-xs text-charcoal/40 hover:text-terracotta" title="Отстрани">✕</button>
+                        <span class="font-display font-bold text-sm text-forest mt-4">${item.price * item.qty} ден.</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 280);
+            }
+        }
+
+        function completeOrder() {
+            const orderTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const bonusPoints = cart.reduce((sum, i) => sum + (i.points * i.qty), 0);
+            const orderNumber = 'SOL-' + Math.floor(10000 + Math.random() * 90000);
+
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+
+            openModal(
+                '🎉',
+                'Нарачката е потврдена!',
+                `Ти благодариме што избра 100% Clean Label! Твојата нарачка ${orderNumber} во вредност од ${orderTotal} ден. се подготвува во компостирачка амбалажа.`,
+                `<div class="bg-oat rounded-2xl p-3 text-xs font-semibold text-forest">
+                    Со скенирање на баркодовите од оваа нарачка можеш да освоиш уште <strong>+${bonusPoints} поени</strong>!
+                </div>`
+            );
+        }
+
+        // --- COMMUNITY HUB ---
+        function renderEvents() {
+            const container = document.getElementById('events-grid');
+            container.innerHTML = events.map(ev => `
+                <article class="bg-white rounded-3xl p-6 border border-oat shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-forest text-white flex flex-col items-center justify-center shrink-0">
+                                    <span class="font-display font-extrabold text-lg leading-none">${ev.date.split(' ')[0]}</span>
+                                    <span class="text-[10px] font-bold tracking-wider uppercase text-sageLight mt-1">${ev.date.split(' ')[1]}</span>
+                                </div>
+                                <div>
+                                    <span class="inline-block bg-terracotta/15 text-terracotta text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase mb-1">${ev.category}</span>
+                                    <h3 class="font-display font-bold text-xl text-forest leading-tight">${ev.title}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-4">${ev.desc}</p>
+                        <div class="flex flex-wrap items-center gap-4 text-xs text-charcoal/65 mb-6">
+                            <span class="flex items-center gap-1">📍 ${ev.location}</span>
+                            <span class="flex items-center gap-1">👥 <strong>${ev.attendees}</strong> пријавени</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleRSVP('${ev.id}')" class="w-full py-3 rounded-xl font-semibold text-sm transition-all active:scale-[0.98] ${
+                        ev.rsvp
+                            ? 'bg-sage/15 text-forest border border-sage/30'
+                            : 'bg-forest hover:bg-forestDark text-white shadow-sm'
+                    }">
+                        ${ev.rsvp ? 'Пријавен ✓' : 'Пријави се'}
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function toggleRSVP(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+            ev.rsvp = !ev.rsvp;
+            ev.attendees += ev.rsvp ? 1 : -1;
+            renderEvents();
+            showToast(ev.rsvp ? `🎉 Успешно се пријави на ${ev.title}!` : `Одјавено учество за ${ev.title}`);
+        }
+
+        function joinChallenge() {
+            if (challengeJoined) return;
+            challengeJoined = true;
+            const btn = document.getElementById('challenge-btn');
+            btn.textContent = 'Предизвикот е прифатен ✓';
+            btn.className = 'shrink-0 bg-sage text-white font-semibold px-6 py-3.5 rounded-2xl cursor-default';
+            showToast('🔥 Одлично! Ден 1 од предизвикот „30 дена без вештачки грицки“ започна!');
+        }
+
+        // --- POINTS, BARCODE SCANNER & REWARDS ---
+        function updatePointsUI() {
+            document.getElementById('points-balance-display').textContent = userPoints;
+            document.getElementById('nav-points-badge').textContent = userPoints;
+            document.getElementById('mobile-points-badge').textContent = `${userPoints} поени`;
+            document.getElementById('scanned-count-display').textContent = scannedCount;
+            document.getElementById('co2-saved-display').textContent = `${scannedCount * 45}г`;
+
+            const target = 300;
+            const pct = Math.min(100, (userPoints / target) * 100);
+            document.getElementById('tier-progress-bar').style.width = `${pct}%`;
+            document.getElementById('tier-progress-text').textContent = `${userPoints} / ${target} поени`;
+
+            const tierBadge = document.getElementById('user-tier-badge');
+            if (userPoints >= 300) {
+                tierBadge.textContent = '🏆 Seed Шампион';
+            } else {
+                tierBadge.textContent = '🌿 Clean Label Истражувач';
+            }
+            renderRewards();
+        }
+
+        function renderScanHistory() {
+            const container = document.getElementById('scan-history-list');
+            container.innerHTML = scanHistory.map(item => `
+                <div class="bg-oat/50 rounded-2xl p-3.5 flex items-center justify-between border border-oat">
+                    <div>
+                        <p class="font-bold text-sm text-forest">${item.name}</p>
+                        <p class="text-[11px] font-mono text-charcoal/55 mt-0.5">${item.code} • ${item.date}</p>
+                    </div>
+                    <span class="bg-terracotta/15 text-terracotta text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0">+${item.points}</span>
+                </div>
+            `).join('');
+        }
+
+        function updateBarcodePreview() {
+            const code = document.getElementById('manual-barcode-select').value;
+            document.getElementById('scanner-code-preview').textContent = code;
+        }
+
+        function triggerBarcodeScan(isRandom) {
+            const laser = document.getElementById('scanner-laser');
+            const status = document.getElementById('scanner-status-text');
+            const autoBtn = document.getElementById('btn-auto-scan');
+
+            const codes = Object.keys(barcodeMap);
+            const selectedCode = isRandom
+                ? codes[Math.floor(Math.random() * codes.length)]
+                : document.getElementById('manual-barcode-select').value;
+
+            document.getElementById('scanner-code-preview').textContent = selectedCode;
+            laser.classList.remove('laser-paused');
+            status.textContent = 'Скенирање во тек...';
+            autoBtn.disabled = true;
+
+            setTimeout(() => {
+                laser.classList.add('laser-paused');
+                autoBtn.disabled = false;
+                const info = barcodeMap[selectedCode];
+                userPoints += info.points;
+                scannedCount += 1;
+
+                const now = new Date();
+                const timeStr = `Денес, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+                scanHistory.unshift({
+                    name: info.name,
+                    code: selectedCode,
+                    points: info.points,
+                    date: timeStr
+                });
+
+                status.textContent = `Успешно! Додадени +${info.points} поени.`;
+                updatePointsUI();
+                renderScanHistory();
+                showToast(`✨ +${info.points} поени од ${info.name}!`);
+            }, 1300);
+        }
+
+        function renderRewards() {
+            const container = document.getElementById('rewards-grid');
+            container.innerHTML = rewards.map(r => {
+                const canRedeem = userPoints >= r.cost;
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-oat shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-oat flex items-center justify-center text-2xl mb-4">${r.icon}</div>
+                            <span class="text-xs font-extrabold text-terracotta">${r.cost} поени</span>
+                            <h3 class="font-display font-bold text-forest text-base mt-1 leading-snug">${r.title}</h3>
+                        </div>
+                        <button onclick="redeemReward('${r.id}')" class="mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition-all ${
+                            canRedeem
+                                ? 'bg-forest hover:bg-terracotta text-white active:scale-95'
+                                : 'bg-oat text-charcoal/40 cursor-not-allowed'
+                        }">
+                            ${canRedeem ? 'Преземи награда' : 'Недоволно поени'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function redeemReward(rewardId) {
+            const r = rewards.find(item => item.id === rewardId);
+            if (!r || userPoints < r.cost) return;
+
+            userPoints -= r.cost;
+            updatePointsUI();
+
+            openModal(
+                r.icon,
+                'Наградата е отклучена!',
+                `Успешно искористи ${r.cost} поени за: ${r.title}.`,
+                `<div class="bg-oat rounded-2xl p-4 border-2 border-dashed border-sage/50">
+                    <span class="text-[10px] uppercase tracking-widest text-charcoal/60 block">Твој ваучер код</span>
+                    <span class="font-mono font-extrabold text-xl text-forest tracking-widest select-all">${r.code}</span>
+                </div>`
+            );
+        }
+
+        // --- UI HELPERS (Modal & Toast) ---
+        function openModal(icon, title, body, extraHTML = '') {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            document.getElementById('modal-extra').innerHTML = extraHTML;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter bg-forest text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl border border-white/10';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // --- INIT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            renderShop();
+            renderEvents();
+            renderScanHistory();
+            updatePointsUI();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
